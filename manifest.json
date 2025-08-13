@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TruthLens",
+  "version": "1.0",
+  "description": "Detect fake news with one click!",
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "16.png",
+      "48": "48.png",
+      "128": "128.png"
+    }
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://x.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
